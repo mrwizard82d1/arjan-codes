@@ -1,3 +1,3 @@
-import requests
+import httpx
 
-print(requests.get("http://127.0.0.1:8000").json())
+print(httpx.get("http://127.0.0.1:8000").json())
