@@ -17,3 +17,7 @@ print(httpx.get("http://127.0.0.1:8000/items/3").json())
 # Retrieve an item with a non-integer id (thanks, Pydantic)
 print("\nRetrieve an item with a non-integer id")
 print(httpx.get("http://127.0.0.1:8000/items/zork").json())
+
+# Retrieve an item by name
+print("\nRetrieve an item by name")
+print(httpx.get("http://127.0.0.1:8000/items?name=Nails").json())
