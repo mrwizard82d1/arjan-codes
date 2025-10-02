@@ -1,5 +1,7 @@
 import httpx
 
+from main import Category, Item
+
 # Retrieve all items
 print("Retrieve all items")
 print(httpx.get("http://127.0.0.1:8000").json())
