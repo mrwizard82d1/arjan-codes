@@ -83,3 +83,27 @@ def add_item(item: Item) -> dict[str, Item]:
 
     items[item.id] = item
     return {"added": item}
+
+@app.put("/update/{item_id}")
+def update(
+        item_id: int,
+        name: str | None = None,
+        price: float | None = None,
+        count: int | None = None,
+        category: Category | None = None
+) -> dict[str, Item]:
+    if item_id not in items:
+        raise HTTPException(status_code=404, detail=f"Item with id {item_id=} not found.")
+    if all(info is None for info in (name, price, count, category)):
+        raise HTTPException(status_code=400, detail="No parameters provided for update.")
+
+    item = items[item_id]
+    if name is not None:
+        item.name = name
+    if price is not None:
+        item.price = price
+    if count is not None:
+        item.count = count
+    if category is not None:
+        item.category = category
+    return {"updated": item}
