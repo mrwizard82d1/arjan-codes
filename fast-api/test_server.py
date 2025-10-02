@@ -44,7 +44,9 @@ print(httpx.post("http://127.0.0.1:8000/",
 
 # Update an existing item
 print("\nUpdate an existing item")
-print(httpx.put("http://127.0.0.1:8000/update/2?price=2.99").json())
+print(httpx.put("http://127.0.0.1:8000/update/0?count=9001").json())
+print("\nAll items after update")
+print(httpx.get("http://127.0.0.1:8000").json())
 
 # Update a non-existing item
 print("\nUpdate a non-existing item")
@@ -57,4 +59,6 @@ print(httpx.put("http://127.0.0.1:8000/update/2").json())
 # Delete an existing item
 print("\nDelete an existing item")
 print(httpx.delete("http://127.0.0.1:8000/delete/1").json())
+print("\nAll items after delete")
+print(httpx.get("http://127.0.0.1:8000").json())
 
