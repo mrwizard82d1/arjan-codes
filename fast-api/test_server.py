@@ -23,3 +23,21 @@ print(httpx.get("http://127.0.0.1:8000/items/zork").json())
 # Retrieve an item by name
 print("\nRetrieve an item by name")
 print(httpx.get("http://127.0.0.1:8000/items?name=Nails").json())
+
+# Add a new item
+print("\nAdd a new item")
+print(httpx.post("http://127.0.0.1:8000/",
+                 json={'id': 3,
+                       'name': "Level",
+                       'price': 24.99,
+                       'count': 10,
+                       'category': Category.TOOLS.value}).json())
+
+# Add an erroneous duplicate item
+print("\nAdd an erroneous duplicate item")
+print(httpx.post("http://127.0.0.1:8000/",
+                 json={'id': 2,
+                       'name': "Level",
+                       'price': 24.99,
+                       'count': 10,
+                       'category': Category.TOOLS.value}).json())
