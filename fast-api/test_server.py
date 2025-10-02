@@ -24,6 +24,22 @@ print(httpx.get("http://127.0.0.1:8000/items/zork").json())
 print("\nRetrieve an item by name")
 print(httpx.get("http://127.0.0.1:8000/items?name=Nails").json())
 
+# Retrieve an item by count
+print("\nRetrieve an item by count")
+print(httpx.get("http://127.0.0.1:8000/items?count=20").json())
+
+# Retrieve items by category
+print("\nRetrieve items by category")
+print(httpx.get("http://127.0.0.1:8000/items?category=tools").json())
+
+# Retrieve an item by invalid count
+print("\nRetrieve an item by invalid count")
+print(httpx.get("http://127.0.0.1:8000/items?count=hello").json())
+
+# Retrieve items by non-existent category
+print("\nRetrieve items by non-existent category")
+print(httpx.get("http://127.0.0.1:8000/items?category=ingredient").json())
+
 # Add a new item
 print("\nAdd a new item")
 print(httpx.post("http://127.0.0.1:8000/",
