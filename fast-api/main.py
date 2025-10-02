@@ -53,6 +53,7 @@ Selection = dict[
     str, str | int | float | Category | None
 ] # dictionary containing the user's query arguments
 
+
 @app.get("/items")
 def query_item_by_parameters(
         name: str | None = None,
@@ -76,6 +77,7 @@ def query_item_by_parameters(
         "selection": selection,
     }
 
+
 @app.post("/")
 def add_item(item: Item) -> dict[str, Item]:
     if item.id in items.keys():
@@ -84,8 +86,9 @@ def add_item(item: Item) -> dict[str, Item]:
     items[item.id] = item
     return {"added": item}
 
+
 @app.put("/update/{item_id}")
-def update(
+def update_item(
         item_id: int,
         name: str | None = None,
         price: float | None = None,
@@ -107,3 +110,12 @@ def update(
     if category is not None:
         item.category = category
     return {"updated": item}
+
+
+@app.delete("/delete/{item_id}")
+def delete_item(item_id: int) -> dict[str, Item]:
+    if item_id not in items:
+        raise HTTPException(status_code=404, detail=f"Item with id {item_id=} does not exist")
+
+    item = items.pop(item_id)
+    return {"deleted": item}

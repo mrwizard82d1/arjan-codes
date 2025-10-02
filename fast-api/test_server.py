@@ -54,3 +54,7 @@ print(httpx.put("http://127.0.0.1:8000/update/42?price=2.99").json())
 print("\nNothing updated")
 print(httpx.put("http://127.0.0.1:8000/update/2").json())
 
+# Delete an existing item
+print("\nDelete an existing item")
+print(httpx.delete("http://127.0.0.1:8000/delete/1").json())
+
