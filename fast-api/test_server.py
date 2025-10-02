@@ -27,20 +27,20 @@ print(httpx.get("http://127.0.0.1:8000/items?name=Nails").json())
 # Add a new item
 print("\nAdd a new item")
 print(httpx.post("http://127.0.0.1:8000/",
-                 json={'id': 3,
-                       'name': "Level",
-                       'price': 24.99,
+                 json={'id': 4,
+                       'name': "Screwdriver",
+                       'price': 3.99,
                        'count': 10,
-                       'category': Category.TOOLS.value}).json())
+                       'category': "tools"}).json())
 
 # Add an erroneous duplicate item
 print("\nAdd an erroneous duplicate item")
 print(httpx.post("http://127.0.0.1:8000/",
                  json={'id': 2,
-                       'name': "Level",
-                       'price': 24.99,
+                       'name': "Screwdriver",
+                       'price': 3.99,
                        'count': 10,
-                       'category': Category.TOOLS.value}).json())
+                       'category': "tools"}).json())
 
 # Update an existing item
 print("\nUpdate an existing item")
