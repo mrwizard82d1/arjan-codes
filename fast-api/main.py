@@ -87,7 +87,7 @@ def add_item(item: Item) -> dict[str, Item]:
     return {"added": item}
 
 
-@app.put("/update/{item_id}")
+@app.put("/items/{item_id}")
 def update_item(
         item_id: int,
         name: str | None = None,
@@ -112,7 +112,7 @@ def update_item(
     return {"updated": item}
 
 
-@app.delete("/delete/{item_id}")
+@app.delete("/items/{item_id}")
 def delete_item(item_id: int) -> dict[str, Item]:
     if item_id not in items:
         raise HTTPException(status_code=404, detail=f"Item with id {item_id=} does not exist")
